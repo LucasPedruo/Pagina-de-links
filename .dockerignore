@@ -1,0 +1,16 @@
+node_modules
+dist
+.git
+.github
+.vscode
+.husky
+.angular
+*.md
+.editorconfig
+.eslintrc.json
+eslint.config.cjs
+commitlint.config.js
+.prettierrc
+Dockerfile
+docker-compose.yml
+.dockerignore

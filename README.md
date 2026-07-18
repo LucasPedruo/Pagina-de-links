@@ -110,6 +110,32 @@ Acesse [http://localhost:4200](http://localhost:4200) para visualizar a aplicaç
 
 ---
 
+## Rodando com Docker
+
+O projeto inclui um `Dockerfile` multi-stage (build + runtime enxuto com SSR) e um `docker-compose.yml`.
+
+```sh
+# Build e execução
+docker compose up -d --build
+
+# Logs
+docker compose logs -f
+```
+
+Acesse [http://localhost:4000](http://localhost:4000). Para publicar em outra porta do host, use a variável `HOST_PORT`:
+
+```sh
+HOST_PORT=80 docker compose up -d
+```
+
+Em produção, defina `NG_ALLOWED_HOSTS` com os hostnames (sem porta, separados por vírgula) que o SSR deve aceitar — sem isso o Angular faz fallback para renderização no cliente:
+
+```sh
+HOST_PORT=80 NG_ALLOWED_HOSTS=meusite.com.br docker compose up -d
+```
+
+---
+
 ## Testes e Padronização
 
 - **Lint:** `npm run lint`
