@@ -370,12 +370,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     projetos: {
       title: 'Projetos em andamento',
       description:
-        'Iniciativas que a comunidade esta estruturando para gerar experiencia pratica, portfolio e colaboracao entre membros.',
-      items: [
-        'Projetos colaborativos para pessoas que querem praticar desenvolvimento em equipe.',
-        'Organizacao de conteudos, desafios e materiais de apoio para a comunidade.',
-        'Acoes com apoiadores para conectar aprendizado, networking e oportunidades reais.',
-      ],
+        'Iniciativas que a comunidade está estruturando para gerar experiência prática, portfólio e colaboração entre membros.',
+      items: ['Shopping FullDev', 'FullDev School'],
     },
     redes: {
       title: 'Redes sociais',
