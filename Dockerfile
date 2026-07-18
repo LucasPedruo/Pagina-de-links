@@ -21,7 +21,9 @@ COPY --from=builder /app/dist ./dist
 USER node
 EXPOSE 4000
 
+# Any HTTP response means the server is alive; SSR host validation may
+# legitimately return 400 for localhost probes
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD node -e "fetch('http://localhost:4000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+  CMD node -e "fetch('http://localhost:4000/').then(r => process.exit(r.status < 500 ? 0 : 1)).catch(() => process.exit(1))"
 
 CMD ["node", "dist/Mereum/server/server.mjs"]
