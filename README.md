@@ -128,11 +128,15 @@ Acesse [http://localhost:4000](http://localhost:4000). Para publicar em outra po
 HOST_PORT=80 docker compose up -d
 ```
 
-Em produção, defina `NG_ALLOWED_HOSTS` com os hostnames (sem porta, separados por vírgula) que o SSR deve aceitar — sem isso o Angular faz fallback para renderização no cliente:
+### Produção
+
+O deploy de produção usa o compose adicional `deploy/docker-compose.prod.yml`, que coloca um Caddy na frente do app (portas 80/443, TLS automático via Let's Encrypt) e restringe o app a `127.0.0.1:4000`. Configure o `.env` (veja `.env.example`: `NG_ALLOWED_HOSTS`, `SITE_DOMAIN`, `SERVER_IP`) e rode:
 
 ```sh
-HOST_PORT=80 NG_ALLOWED_HOSTS=meusite.com.br docker compose up -d
+docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d
 ```
+
+`NG_ALLOWED_HOSTS` define os hostnames (sem porta, separados por vírgula) que o SSR aceita — sem isso o Angular responde 400 ou faz fallback para renderização no cliente.
 
 ---
 
