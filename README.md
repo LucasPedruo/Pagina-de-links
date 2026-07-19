@@ -138,6 +138,10 @@ docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d
 
 `NG_ALLOWED_HOSTS` define os hostnames (sem porta, separados por vírgula) que o SSR aceita — sem isso o Angular responde 400 ou faz fallback para renderização no cliente.
 
+### Deploy automático (CI/CD)
+
+Todo merge na `main` dispara o workflow `.github/workflows/deploy.yml`, que builda a imagem, publica no GHCR (`ghcr.io/studiofulldev/pagina-de-links`, tags `latest` e SHA do commit) e atualiza a VPS via SSH, com health check ao final. Também pode ser disparado manualmente na aba Actions (workflow_dispatch). Requer os secrets `VPS_SSH_KEY`, `VPS_HOST`, `VPS_PORT` e `VPS_USER` no repositório. Para rollback, rode o workflow de um commit anterior ou ajuste `APP_IMAGE` no `.env` da VPS para uma tag antiga e suba o compose novamente.
+
 ---
 
 ## Testes e Padronização

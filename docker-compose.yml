@@ -1,6 +1,6 @@
 services:
   app:
-    image: fulldev/pagina-de-links:latest
+    image: ${APP_IMAGE:-fulldev/pagina-de-links:latest}
     build: .
     container_name: pagina-de-links
     restart: unless-stopped
