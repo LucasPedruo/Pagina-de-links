@@ -110,6 +110,36 @@ Acesse [http://localhost:4200](http://localhost:4200) para visualizar a aplicaç
 
 ---
 
+## Rodando com Docker
+
+O projeto inclui um `Dockerfile` multi-stage (build + runtime enxuto com SSR) e um `docker-compose.yml`.
+
+```sh
+# Build e execução
+docker compose up -d --build
+
+# Logs
+docker compose logs -f
+```
+
+Acesse [http://localhost:4000](http://localhost:4000). Para publicar em outra porta do host, use a variável `HOST_PORT`:
+
+```sh
+HOST_PORT=80 docker compose up -d
+```
+
+### Produção
+
+O deploy de produção usa o compose adicional `deploy/docker-compose.prod.yml`, que coloca um Caddy na frente do app (portas 80/443, TLS automático via Let's Encrypt) e restringe o app a `127.0.0.1:4000`. Configure o `.env` (veja `.env.example`: `NG_ALLOWED_HOSTS`, `SITE_DOMAIN`, `SERVER_IP`) e rode:
+
+```sh
+docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d
+```
+
+`NG_ALLOWED_HOSTS` define os hostnames (sem porta, separados por vírgula) que o SSR aceita — sem isso o Angular responde 400 ou faz fallback para renderização no cliente.
+
+---
+
 ## Testes e Padronização
 
 - **Lint:** `npm run lint`

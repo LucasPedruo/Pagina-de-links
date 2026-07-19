@@ -1,0 +1,7 @@
+{$SITE_DOMAIN} {
+	reverse_proxy app:4000
+}
+
+http://{$SERVER_IP:localhost} {
+	reverse_proxy app:4000
+}

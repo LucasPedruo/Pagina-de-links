@@ -1,0 +1,13 @@
+services:
+  app:
+    image: fulldev/pagina-de-links:latest
+    build: .
+    container_name: pagina-de-links
+    restart: unless-stopped
+    ports:
+      - '${HOST_PORT:-4000}:4000'
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      # Comma-separated hostnames (no port) trusted by Angular SSR host validation
+      - NG_ALLOWED_HOSTS=${NG_ALLOWED_HOSTS:-localhost}
