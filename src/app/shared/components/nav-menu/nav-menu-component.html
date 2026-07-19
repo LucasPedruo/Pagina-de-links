@@ -6,7 +6,8 @@
 
   <ul class="nav-menu__list desktop-menu">
     <li>
-      <a routerLink="/home" routerLinkActive="nav-menu__list__item--active" class="nav-menu__list__item">Inicio</a>
+      <a routerLink="/" routerLinkActive="nav-menu__list__item--active" [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-menu__list__item">Inicio</a>
     </li>
     <li>
       <a routerLink="/sobre" routerLinkActive="nav-menu__list__item--active" class="nav-menu__list__item">Sobre nós</a>
@@ -24,7 +25,7 @@
     <mat-icon>menu</mat-icon>
   </button>
   <mat-menu #menu="matMenu" class="custom-menu-panel">
-    <button mat-menu-item [routerLink]="'/home'">Inicio</button>
+    <button mat-menu-item [routerLink]="'/'">Inicio</button>
     <button mat-menu-item [routerLink]="'/sobre'">Sobre nós</button>
     <button mat-menu-item [routerLink]="'/voluntario'">Seja voluntário</button>
     <button mat-menu-item [routerLink]="'/contato'">Contato</button>
