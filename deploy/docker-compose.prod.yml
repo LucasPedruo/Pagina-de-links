@@ -13,13 +13,21 @@ services:
     environment:
       - SITE_DOMAIN=${SITE_DOMAIN:?set SITE_DOMAIN in .env}
       - SERVER_IP=${SERVER_IP:-localhost}
+      - STORE_DOMAIN=${STORE_DOMAIN:?set STORE_DOMAIN in .env}
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+    networks:
+      - default
+      - web
     depends_on:
       - app
 
 volumes:
   caddy_data:
   caddy_config:
+
+networks:
+  web:
+    external: true
