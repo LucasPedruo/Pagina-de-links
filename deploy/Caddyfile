@@ -9,3 +9,7 @@ www.{$SITE_DOMAIN} {
 http://{$SERVER_IP:localhost} {
 	reverse_proxy app:4000
 }
+
+{$STORE_DOMAIN} {
+	reverse_proxy store-app:3000
+}
