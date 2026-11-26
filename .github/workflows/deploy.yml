@@ -95,6 +95,10 @@ jobs:
           docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --no-build
           docker image prune -f
           docker logout ghcr.io
+          # Caddy only reads the Caddyfile at startup/reload - it is bind-mounted, so `compose up`
+          # above does not notice when only its contents changed (the service definition is the
+          # same). Reload here, every deploy, so routing changes in deploy/Caddyfile always apply.
+          docker exec caddy caddy reload --config /etc/caddy/Caddyfile
           EOF
 
       - name: Health check

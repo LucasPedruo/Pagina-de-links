@@ -1,5 +1,11 @@
 {$SITE_DOMAIN} {
-	reverse_proxy app:4000
+	handle /bot/* {
+		uri strip_prefix /bot
+		reverse_proxy bot-fulldev-app-1:3000
+	}
+	handle {
+		reverse_proxy app:4000
+	}
 }
 
 www.{$SITE_DOMAIN} {
@@ -12,4 +18,8 @@ http://{$SERVER_IP:localhost} {
 
 {$STORE_DOMAIN} {
 	reverse_proxy store-app:3000
+}
+
+monia.fulldev.com.br {
+	reverse_proxy monia-web:80
 }
