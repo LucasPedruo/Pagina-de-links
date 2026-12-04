@@ -30,6 +30,8 @@ type InstitutionalKey = 'eventos' | 'sobre' | 'mural' | 'redes' | 'equipe' | 'pa
 type BotDailyStats = {
   jobsDiscovered: number;
   jobsSent: number;
+  contestsDiscovered: number;
+  contestsSent: number;
   eventsDiscovered: number;
   eventsSent: number;
   eventRemindersSent: number;
