@@ -1,6 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgxFastMarqueeModule } from 'ngx-fast-marquee';
 
+import { ClubeLutaService } from '../../core/services/clube-luta.service';
 import { environment } from '../../../environments/environment';
 import { CustomButtonComponent } from '../../shared/components/custom-button/custom-button';
 import { ModalComponent } from '../../shared/components/custom-modal/custom-modal';
@@ -53,12 +56,64 @@ type BotStatusState = 'loading' | 'loaded' | 'error';
     CustomButtonComponent,
     FooterComponent,
     ModalComponent,
+    FormsModule,
     NgxFastMarqueeModule,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
+  private readonly clubeLuta = inject(ClubeLutaService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+
+  readonly discordCommunityUrl = 'https://discord.gg/zrGXc6uGC';
+  showClubeModal = false;
+  clubeKey = '';
+  clubeError: '' | 'invalid' | 'rate-limited' | 'unavailable' = '';
+  clubeChecking = false;
+
+  ngOnInit() {
+    // O guard de /clube-da-luta manda quem não tem acesso para cá com ?clube=login.
+    if (this.route.snapshot.queryParamMap.get('clube') === 'login') {
+      this.clubeKey = '';
+      this.clubeError = '';
+      this.showClubeModal = true;
+    }
+  }
+
+  async openClubeLuta() {
+    // Quem já entrou e ainda tem uma chave válida vai direto; chave vencida cai no popup.
+    if (this.clubeLuta.storedToken() && (await this.clubeLuta.hasValidAccess())) {
+      this.router.navigate(['/clube-da-luta']);
+      return;
+    }
+    this.clubeKey = '';
+    this.clubeError = '';
+    this.showClubeModal = true;
+  }
+
+  closeClubeModal() {
+    this.showClubeModal = false;
+    if (this.route.snapshot.queryParamMap.has('clube')) {
+      this.router.navigate([], { queryParams: { clube: null }, queryParamsHandling: 'merge', replaceUrl: true });
+    }
+  }
+
+  async submitClubeKey() {
+    if (!this.clubeKey.trim() || this.clubeChecking) {
+      return;
+    }
+    this.clubeChecking = true;
+    const result = await this.clubeLuta.unlock(this.clubeKey);
+    this.clubeChecking = false;
+    this.clubeError = result === 'ok' ? '' : result;
+    if (result === 'ok') {
+      this.showClubeModal = false;
+      this.router.navigate(['/clube-da-luta']);
+    }
+  }
+
   private readonly homeGroups = [
     {
       src: 'whatsapp.svg',
@@ -251,7 +306,7 @@ export class HomeComponent {
       description:
         'Nosso terceiro espaço para trocar ideias, acompanhar conversas e se aproximar da comunidade.',
       icon: 'discord.svg',
-      link: 'https://discord.com/invite/2vMkX7kc8t',
+      link: 'https://discord.gg/zrGXc6uGC',
     },
   ] as const;
   eventCards: readonly EventCard[] = [];

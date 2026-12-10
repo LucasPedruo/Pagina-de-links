@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 
+import { clubeLutaGuard } from './core/guards/clube-luta.guard';
+
 export const routes: Routes = [
   {
     path: '',
@@ -46,6 +48,12 @@ export const routes: Routes = [
     path: 'grupos',
     loadComponent: () =>
       import('./features/grupos/grupos.component').then((m) => m.GruposComponent),
+  },
+  {
+    path: 'clube-da-luta',
+    canActivate: [clubeLutaGuard],
+    loadComponent: () =>
+      import('./features/clube-luta/clube-luta.component').then((m) => m.ClubeLutaComponent),
   },
   {
     path: '**',

@@ -1,0 +1,115 @@
+<main class="clube">
+  <header class="clube__header">
+    <div class="clube__bar">
+      <a routerLink="/home" class="clube__back">← Voltar</a>
+      <button type="button" class="clube__logout" (click)="logout()">Sair do Clube</button>
+    </div>
+    <h1 class="clube__title">Clube da Luta</h1>
+    <p class="clube__subtitle">Os encontros que já aconteceram. Assista na ordem ou pule para o que interessa.</p>
+  </header>
+
+  @if (selected; as video) {
+    <div class="watch">
+      <article class="stage">
+        <div class="player">
+          @if (isFile) {
+            <video class="player__frame" [src]="video.url" controls preload="metadata" (ended)="toggleWatched(video, true)"></video>
+          } @else if (embedUrl) {
+            <iframe
+              class="player__frame"
+              [src]="embedUrl"
+              [title]="video.title"
+              allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            ></iframe>
+          } @else {
+            <a class="player__external" [href]="video.url" target="_blank" rel="noopener noreferrer">Assistir em uma nova aba ↗</a>
+          }
+        </div>
+
+        <div class="info">
+          <div class="info__head">
+            <div>
+              <h2 class="info__title">{{ video.title }}</h2>
+              <p class="info__meta">
+                <time [attr.datetime]="video.date">{{ video.date | date: 'dd/MM/yyyy' }}</time>
+                @if (video.speaker) {
+                  <span aria-hidden="true">·</span>
+                  <span>com <strong>{{ video.speaker.name }}</strong></span>
+                }
+              </p>
+            </div>
+            <label class="info__check">
+              <input type="checkbox" [checked]="isWatched(video)" (change)="toggleWatched(video, $any($event.target).checked)" />
+              Assistido
+            </label>
+          </div>
+          <p class="info__desc">{{ video.description }}</p>
+          @if (video.tags?.length) {
+            <ul class="info__tags">
+              @for (tag of video.tags; track tag) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+          }
+        </div>
+
+        <section class="panel">
+          <div class="tabs" role="tablist" aria-label="Fórum e professor">
+            <button type="button" role="tab" class="tabs__tab" [class.tabs__tab--active]="tab === 'forum'" [attr.aria-selected]="tab === 'forum'" (click)="tab = 'forum'">Fórum</button>
+            @if (video.speaker) {
+              <button type="button" role="tab" class="tabs__tab" [class.tabs__tab--active]="tab === 'professor'" [attr.aria-selected]="tab === 'professor'" (click)="tab = 'professor'">Sobre o professor</button>
+            }
+          </div>
+
+          <div class="panel__body" [hidden]="tab !== 'forum'">
+            <p class="forum__subtitle">Tire dúvidas, compartilhe o que aprendeu e troque ideias com a galera.</p>
+            @if (forumEnabled) {
+              <div id="clube-forum"></div>
+              <p class="forum__hint">Para comentar, entre com sua conta do GitHub (gratuita).</p>
+            } @else {
+              <p class="forum__hint">O fórum será liberado em breve.</p>
+            }
+          </div>
+
+          @if (video.speaker; as sp) {
+            <div class="panel__body professor" [hidden]="tab !== 'professor'">
+              <div class="professor__top">
+                <span class="professor__avatar" aria-hidden="true">{{ initials(sp.name) }}</span>
+                <div>
+                  <h3 class="professor__name">{{ sp.name }}</h3>
+                  <p class="professor__role">{{ sp.role }}</p>
+                </div>
+              </div>
+              @for (p of sp.bio; track p) {
+                <p class="professor__bio">{{ p }}</p>
+              }
+              @if (sp.linkedin) {
+                <a class="professor__link" [href]="sp.linkedin" target="_blank" rel="noopener noreferrer">Ver perfil no LinkedIn ↗</a>
+              }
+            </div>
+          }
+        </section>
+      </article>
+
+      <aside class="playlist" aria-label="Encontros">
+        <h2 class="playlist__title">Encontros <span>{{ watchedCount() }}/{{ videos.length }} assistidos</span></h2>
+        <ol class="playlist__list">
+          @for (item of videos; track item.id; let i = $index) {
+            <li>
+              <button type="button" class="playlist__item" [class.playlist__item--active]="item.id === video.id" (click)="select(item)">
+                <span class="playlist__num" [class.playlist__num--done]="isWatched(item)">{{ isWatched(item) ? '✓' : i + 1 }}</span>
+                <span class="playlist__text">
+                  <span class="playlist__name">{{ item.title }}</span>
+                  <span class="playlist__sub">
+                    @if (item.speaker) { {{ item.speaker.name }} · }{{ item.date | date: 'dd/MM/yyyy' }}
+                  </span>
+                </span>
+              </button>
+            </li>
+          }
+        </ol>
+      </aside>
+    </div>
+  }
+</main>

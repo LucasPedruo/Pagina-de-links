@@ -118,7 +118,7 @@ export class CommunityService {
         handle: 'Discord',
         followers: '413',
         imageUrl: '/images/FullDev.png',
-        links: [{ platform: 'Discord', url: 'https://discord.com/invite/2vMkX7kc8t' }],
+        links: [{ platform: 'Discord', url: 'https://discord.gg/zrGXc6uGC' }],
         recentImages: ['/images/Discord1.png', '/images/Discord2.png', '/images/Discord3.png'],
       },
       {

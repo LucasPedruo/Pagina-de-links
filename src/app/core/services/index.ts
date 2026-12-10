@@ -6,3 +6,4 @@ export * from './whatsapp.service';
 export * from './rate-limit.service';
 export * from './config.service';
 export * from './notification.service';
+export * from './clube-luta.service';

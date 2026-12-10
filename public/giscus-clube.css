@@ -1,0 +1,212 @@
+/*! MIT License
+ * Copyright (c) 2018 GitHub Inc.
+ * https://github.com/primer/primitives/blob/main/LICENSE
+ */
+
+main {
+  --color-prettylights-syntax-comment: #8b949e;
+  --color-prettylights-syntax-constant: #79c0ff;
+  --color-prettylights-syntax-entity: #d2a8ff;
+  --color-prettylights-syntax-storage-modifier-import: #c9d1d9;
+  --color-prettylights-syntax-entity-tag: #7ee787;
+  --color-prettylights-syntax-keyword: #ff7b72;
+  --color-prettylights-syntax-string: #a5d6ff;
+  --color-prettylights-syntax-variable: #ffa657;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #f85149;
+  --color-prettylights-syntax-invalid-illegal-text: #f0f6fc;
+  --color-prettylights-syntax-invalid-illegal-bg: #8e1519;
+  --color-prettylights-syntax-carriage-return-text: #f0f6fc;
+  --color-prettylights-syntax-carriage-return-bg: #b62324;
+  --color-prettylights-syntax-string-regexp: #7ee787;
+  --color-prettylights-syntax-markup-list: #f2cc60;
+  --color-prettylights-syntax-markup-heading: #1f6feb;
+  --color-prettylights-syntax-markup-italic: #c9d1d9;
+  --color-prettylights-syntax-markup-bold: #c9d1d9;
+  --color-prettylights-syntax-markup-deleted-text: #ffdcd7;
+  --color-prettylights-syntax-markup-deleted-bg: #67060c;
+  --color-prettylights-syntax-markup-inserted-text: #aff5b4;
+  --color-prettylights-syntax-markup-inserted-bg: #033a16;
+  --color-prettylights-syntax-markup-changed-text: #ffdfb6;
+  --color-prettylights-syntax-markup-changed-bg: #5a1e02;
+  --color-prettylights-syntax-markup-ignored-text: #c9d1d9;
+  --color-prettylights-syntax-markup-ignored-bg: #1158c7;
+  --color-prettylights-syntax-meta-diff-range: #d2a8ff;
+  --color-prettylights-syntax-brackethighlighter-angle: #8b949e;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #484f58;
+  --color-prettylights-syntax-constant-other-reference-link: #a5d6ff;
+  --color-btn-text: #c9d1d9;
+  --color-btn-bg: #21262d;
+  --color-btn-border: rgb(240 246 252 / 10%);
+  --color-btn-shadow: 0 0 transparent;
+  --color-btn-inset-shadow: 0 0 transparent;
+  --color-btn-hover-bg: #30363d;
+  --color-btn-hover-border: #8b949e;
+  --color-btn-active-bg: hsl(212deg 12% 18% / 100%);
+  --color-btn-active-border: #6e7681;
+  --color-btn-selected-bg: #161b22;
+  --color-btn-primary-text: #fff;
+  --color-btn-primary-bg: #238636;
+  --color-btn-primary-border: rgb(240 246 252 / 10%);
+  --color-btn-primary-shadow: 0 0 transparent;
+  --color-btn-primary-inset-shadow: 0 0 transparent;
+  --color-btn-primary-hover-bg: #2ea043;
+  --color-btn-primary-hover-border: rgb(240 246 252 / 10%);
+  --color-btn-primary-selected-bg: #238636;
+  --color-btn-primary-selected-shadow: 0 0 transparent;
+  --color-btn-primary-disabled-text: rgb(255 255 255 / 50%);
+  --color-btn-primary-disabled-bg: rgb(35 134 54 / 60%);
+  --color-btn-primary-disabled-border: rgb(240 246 252 / 10%);
+  --color-action-list-item-default-hover-bg: rgb(177 186 196 / 12%);
+  --color-segmented-control-bg: rgb(110 118 129 / 10%);
+  --color-segmented-control-button-bg: #0d1117;
+  --color-segmented-control-button-selected-border: #6e7681;
+  --color-fg-default: #e6edf3;
+  --color-fg-muted: #7d8590;
+  --color-fg-subtle: #6e7681;
+  --color-canvas-default: #0d1117;
+  --color-canvas-overlay: #161b22;
+  --color-canvas-inset: #010409;
+  --color-canvas-subtle: #161b22;
+  --color-border-default: #30363d;
+  --color-border-muted: #21262d;
+  --color-neutral-muted: rgb(110 118 129 / 40%);
+  --color-accent-fg: #2f81f7;
+  --color-accent-emphasis: #1f6feb;
+  --color-accent-muted: rgb(56 139 253 / 40%);
+  --color-accent-subtle: rgb(56 139 253 / 10%);
+  --color-success-fg: #3fb950;
+  --color-attention-fg: #d29922;
+  --color-attention-muted: rgb(187 128 9 / 40%);
+  --color-attention-subtle: rgb(187 128 9 / 15%);
+  --color-danger-fg: #f85149;
+  --color-danger-muted: rgb(248 81 73 / 40%);
+  --color-danger-subtle: rgb(248 81 73 / 10%);
+  --color-primer-shadow-inset: 0 0 transparent;
+  --color-scale-gray-7: #21262d;
+  --color-scale-blue-8: #0c2d6b;
+
+  /*! Extensions from @primer/css/alerts/flash.scss */
+  --color-social-reaction-bg-hover: var(--color-scale-gray-7);
+  --color-social-reaction-bg-reacted-hover: var(--color-scale-blue-8);
+}
+
+/*
+ * Tema do fórum do Clube da Luta (giscus). Base: GitHub Dark (MIT, GitHub Inc.), recolorido com a
+ * paleta do Guia da TI / FullDev: fundo #0d0d0d, cartões #1b1918, bordas #44372f, destaque laranja.
+ * Hospedado no repositório público do fórum e servido via jsDelivr (o giscus exige HTTPS).
+ */
+main {
+  --color-fg-default: #f5f3ef;
+  --color-fg-muted: #c3bfb8;
+  --color-fg-subtle: #8f877f;
+  --color-canvas-default: #1b1918;
+  --color-canvas-overlay: #1b1918;
+  --color-canvas-inset: #141211;
+  --color-canvas-subtle: #231f1c;
+  --color-border-default: #44372f;
+  --color-border-muted: #382d26;
+  --color-neutral-muted: rgb(195 191 184 / 20%);
+  --color-accent-fg: #ff8a65;
+  --color-accent-emphasis: #b22d00;
+  --color-accent-muted: rgb(255 138 101 / 40%);
+  --color-accent-subtle: rgb(255 138 101 / 10%);
+  --color-danger-fg: #ff938a;
+  --color-btn-text: #f5f3ef;
+  --color-btn-bg: #2b2521;
+  --color-btn-border: #44372f;
+  --color-btn-hover-bg: #39251c;
+  --color-btn-hover-border: #ff8a65;
+  --color-btn-active-bg: #39251c;
+  --color-btn-active-border: #ff8a65;
+  --color-btn-selected-bg: #231f1c;
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: #b22d00;
+  --color-btn-primary-border: transparent;
+  --color-btn-primary-hover-bg: #cc3300;
+  --color-btn-primary-hover-border: transparent;
+  --color-btn-primary-selected-bg: #b22d00;
+  --color-btn-primary-disabled-text: rgb(255 255 255 / 50%);
+  --color-btn-primary-disabled-bg: rgb(178 45 0 / 45%);
+  --color-btn-primary-disabled-border: transparent;
+  --color-action-list-item-default-hover-bg: rgb(255 138 101 / 10%);
+  --color-segmented-control-bg: #231f1c;
+  --color-segmented-control-button-bg: #2b2521;
+  --color-segmented-control-button-selected-border: #ff8a65;
+  --color-scale-gray-7: #2b2521;
+  --color-scale-blue-8: #39251c;
+  --color-social-reaction-bg-hover: #2b2521;
+  --color-social-reaction-bg-reacted-hover: #39251c;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: transparent;
+}
+
+.gsc-homepage-bg { background-color: transparent; }
+
+/* Estilo de fórum: caixa de resposta no topo, conversa mais recente primeiro. */
+.gsc-timeline { flex-direction: column-reverse; gap: 0.75rem; }
+.gsc-comments > .gsc-header { order: 1; padding-bottom: 1rem; }
+.gsc-comments > .gsc-comment-box { order: 2; margin-bottom: 1.25rem; }
+.gsc-comments > .gsc-timeline { order: 3; }
+
+.gsc-comments-count { color: #f5f3ef; font-weight: 600; font-size: 1rem; }
+.gsc-comments-count .gsc-comments-count-separator { display: none; }
+.gsc-reactions-count { display: none; }
+
+/* Cartões arredondados, como os do Guia da TI. */
+.gsc-comment-box,
+.gsc-comment > .gsc-comment-box-container,
+.gsc-comment .gsc-comment-box,
+.gsc-comment .color-bg-default {
+  border-radius: 10px;
+}
+.gsc-comment .gsc-comment-box,
+.gsc-comment-box {
+  background: #1b1918;
+  border: 1px solid #44372f;
+  box-shadow: none;
+}
+.gsc-comment-box-textarea,
+.gsc-comment-box-textarea:focus {
+  background: #141211;
+  border-color: #44372f;
+  border-radius: 8px;
+  color: #f5f3ef;
+}
+.gsc-comment-box-textarea:focus {
+  border-color: #ff8a65;
+  box-shadow: 0 0 0 2px rgb(255 138 101 / 25%);
+}
+.gsc-comment-box-tabs { border-bottom-color: #382d26; }
+.gsc-comment-box-write-tab.selected,
+.gsc-comment-box-preview-tab.selected { border-color: #ff8a65; color: #f5f3ef; }
+
+.gsc-comment-header,
+.gsc-comment-header-container { background: #231f1c; border-bottom-color: #382d26; }
+.gsc-comment-author-avatar img { border-radius: 9999px; }
+.gsc-comment-author-avatar { margin-right: 0.5rem; }
+.gsc-comment-author-handle { color: #ffad91; font-weight: 600; }
+.gsc-comment-author-handle:hover { color: #ff8a65; }
+
+.gsc-reply { border-radius: 8px; }
+.gsc-replies { border-left: 2px solid #39251c; margin-left: 0.5rem; }
+
+.gsc-reactions-button,
+.gsc-social-reaction-summary-item { border-radius: 9999px; }
+
+/* Botões: laranja da marca no principal, contorno discreto nos demais. */
+.gsc-comment-box-button { border-radius: 8px; font-weight: 600; }
+.gsc-comment-box-button.primary,
+.gsc-comment-box-button[type="submit"] { background: #b22d00; border-color: transparent; color: #fff; }
+.gsc-comment-box-button.primary:hover,
+.gsc-comment-box-button[type="submit"]:hover:not(:disabled) { background: #cc3300; }
+
+/* Linha de login/aviso. */
+.gsc-comment-box-footer,
+.gsc-comment-box-footer a { color: #8f877f; }
+
+main .pagination-loader-container {
+  background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line-dark.svg");
+}
+main .gsc-loading-image {
+  background-image: url("https://github.githubassets.com/images/mona-loading-dark.gif");
+}

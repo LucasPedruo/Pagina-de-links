@@ -39,6 +39,10 @@
           <span>Status do bot</span>
           <img src="link-external.svg" alt="" aria-hidden="true" />
         </button>
+        <button class="home-menu__item" type="button" (click)="openClubeLuta()">
+          <span>Clube da Luta</span>
+          <img src="link-external.svg" alt="" aria-hidden="true" />
+        </button>
         <!-- <button class="home-menu__item" type="button" (click)="openInstitutionalModal('loja')">
           <span>Loja</span>
           <img src="link-external.svg" alt="" aria-hidden="true" />
@@ -82,6 +86,40 @@
     </section>
 
     <app-footer-component></app-footer-component>
+
+    <app-custom-modal title="Clube da Luta" size="md" [isOpen]="showClubeModal" (closeModal)="closeClubeModal()">
+      <form class="clube-modal" (ngSubmit)="submitClubeKey()">
+        <p class="clube-modal__text">
+          Conteúdo exclusivo para quem está nos nossos grupos. A chave de acesso está na
+          <strong>descrição</strong> do grupo do WhatsApp e do Discord (no WhatsApp, mande <strong>/senha</strong>). Ela muda a cada 15 dias.
+        </p>
+        <input
+          class="clube-modal__input"
+          name="clubeKey"
+          type="password"
+          autocomplete="off"
+          placeholder="Digite a chave"
+          [(ngModel)]="clubeKey"
+          (ngModelChange)="clubeError = ''"
+        />
+        @if (clubeError) {
+          <p class="clube-modal__error" role="alert">
+            @switch (clubeError) {
+              @case ('invalid') { Chave incorreta ou vencida. A chave muda a cada 15 dias: confira a descrição do grupo ou mande /senha nele. }
+              @case ('rate-limited') { Muitas tentativas. Aguarde um minuto e tente de novo. }
+              @default { Não consegui validar a chave agora. Tente novamente em instantes. }
+            }
+          </p>
+        }
+        <button class="clube-modal__submit" type="submit" [disabled]="!clubeKey.trim() || clubeChecking">
+          Entrar
+        </button>
+        <div class="clube-modal__links">
+          <button type="button" (click)="openExternalLink(whatsappCommunityUrl)">Grupo do WhatsApp</button>
+          <button type="button" (click)="openExternalLink(discordCommunityUrl)">Servidor do Discord</button>
+        </div>
+      </form>
+    </app-custom-modal>
 
     <app-custom-modal title="Grupos" [isOpen]="showModal" (closeModal)="closeModal()">
       @for (item of modalGroups(); track item) {
