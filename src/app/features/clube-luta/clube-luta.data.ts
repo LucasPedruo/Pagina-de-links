@@ -24,18 +24,10 @@ export const CLUBE_LUTA_VIDEOS: readonly ClubeLutaVideo[] = [
   {
     id: 'apresentacao',
     title: 'Apresentação do Clube da Luta',
-    description: 'Conheça o Clube da Luta: como funciona, o que esperar dos encontros e como aproveitar o grupo.',
+    description: 'Em menos de 1 minuto: por que o Clube da Luta existe, o que ele é e como funciona (WhatsApp, Discord, check-in diário, sala de estudos e reunião aos sábados às 10h).',
     date: '2026-12-10',
     url: '/clube/apresentacao.mp4',
     tags: ['apresentação'],
-    speaker: {
-      name: 'Lucas Pedro',
-      role: 'Fundador do Clube da Luta',
-      bio: [
-        'Desenvolvedor fullstack, com três anos de experiência no mercado. Entrou na área de tecnologia em 2014, parou por causa do serviço militar e voltou em 2024.',
-        'Hoje está se especializando em backend e criou o Clube da Luta para estudar junto com a comunidade FullDev.',
-      ],
-    },
   },
   {
     id: 'como-aprender-a-aprender',
