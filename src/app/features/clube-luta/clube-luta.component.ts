@@ -1,19 +1,21 @@
 import { DatePipe, Location } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { ClubeLutaService } from '../../core/services/clube-luta.service';
+import { ModalComponent } from '../../shared/components/custom-modal/custom-modal';
 import { CLUBE_LUTA_VIDEOS, ClubeLutaVideo } from './clube-luta.data';
 import { FORUM_CONFIG } from './forum.config';
+import { fraseDoDia, hojeLocal } from './frases-dia.data';
 
 @Component({
   selector: 'app-clube-luta',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, ModalComponent],
   templateUrl: './clube-luta.component.html',
   styleUrl: './clube-luta.component.scss',
 })
-export class ClubeLutaComponent {
+export class ClubeLutaComponent implements OnInit {
   private readonly service = inject(ClubeLutaService);
   private readonly router = inject(Router);
   private readonly sanitizer = inject(DomSanitizer);
@@ -26,6 +28,11 @@ export class ClubeLutaComponent {
   private static readonly WATCHED_KEY = 'clube-luta-watched';
 
   readonly watched = signal<ReadonlySet<string>>(ClubeLutaComponent.loadWatched());
+
+  private static readonly QUOTE_KEY = 'clube-luta-frase-dia';
+
+  readonly frase = fraseDoDia();
+  showFrase = false;
 
   selected: ClubeLutaVideo | null = null;
 
@@ -43,6 +50,23 @@ export class ClubeLutaComponent {
   }
   tab: 'forum' | 'professor' = 'forum';
   embedUrl: SafeResourceUrl | null = null;
+
+  /** Na primeira visita de cada dia, mostra a frase do dia. */
+  ngOnInit() {
+    try {
+      const hoje = hojeLocal();
+      if (localStorage.getItem(ClubeLutaComponent.QUOTE_KEY) !== hoje) {
+        this.showFrase = true;
+        localStorage.setItem(ClubeLutaComponent.QUOTE_KEY, hoje);
+      }
+    } catch {
+      /* storage indisponível: não mostra */
+    }
+  }
+
+  closeFrase() {
+    this.showFrase = false;
+  }
 
   isWatched(video: ClubeLutaVideo): boolean {
     return this.watched().has(video.id);

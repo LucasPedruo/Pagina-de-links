@@ -156,3 +156,26 @@ $panel: #1b1918;
   .playlist { position: static; max-height: none; order: 2; }
   .info__head { flex-direction: column; }
 }
+
+.quote {
+  margin: 0;
+  padding: 0.5rem 0 1rem;
+  text-align: center;
+
+  &__text { margin: 0; font-size: 1.35rem; line-height: 1.5; font-style: italic; color: #f5f3ef; }
+  &__author { margin-top: 1rem; font-weight: 600; color: #ff8a65; }
+  &__source { font-weight: 400; color: #c3bfb8; font-size: 0.85rem; }
+  &__btn {
+    display: block;
+    margin: 0 auto;
+    padding: 0.7rem 1.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #B22D00;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover { filter: brightness(1.15); }
+  }
+}

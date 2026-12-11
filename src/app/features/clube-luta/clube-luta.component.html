@@ -113,3 +113,13 @@
     </div>
   }
 </main>
+
+<app-custom-modal title="Frase do dia" size="md" [isOpen]="showFrase" (closeModal)="closeFrase()">
+  <figure class="quote">
+    <blockquote class="quote__text">“{{ frase.text }}”</blockquote>
+    <figcaption class="quote__author">
+      {{ frase.author }} <span class="quote__source">· {{ frase.source }}</span>
+    </figcaption>
+  </figure>
+  <button type="button" class="quote__btn" (click)="closeFrase()">Bora estudar</button>
+</app-custom-modal>
