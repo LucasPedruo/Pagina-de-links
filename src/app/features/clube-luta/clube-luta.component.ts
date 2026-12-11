@@ -1,5 +1,5 @@
 import { DatePipe, Location } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, HostListener, OnInit, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
@@ -49,6 +49,17 @@ export class ClubeLutaComponent implements OnInit {
     return name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('');
   }
   tab: 'forum' | 'professor' = 'forum';
+  drawerOpen = false;
+
+  toggleDrawer() {
+    this.drawerOpen = !this.drawerOpen;
+  }
+
+  @HostListener('document:keydown.escape')
+  closeDrawer() {
+    this.drawerOpen = false;
+  }
+
   embedUrl: SafeResourceUrl | null = null;
 
   /** Na primeira visita de cada dia, mostra a frase do dia. */
@@ -106,6 +117,7 @@ export class ClubeLutaComponent implements OnInit {
       return;
     }
     this.selected = video;
+    this.drawerOpen = false;
     this.tab = 'forum';
     this.embedUrl = this.toEmbed(video.url);
     if (updateUrl) {

@@ -2,6 +2,10 @@
   <header class="clube__header">
     <div class="clube__bar">
       <a routerLink="/home" class="clube__back">← Voltar</a>
+      <button type="button" class="clube__menu" aria-label="Abrir lista de encontros" aria-controls="clube-drawer" [attr.aria-expanded]="drawerOpen" (click)="toggleDrawer()">
+        <span class="clube__burger" aria-hidden="true"></span>
+        Encontros
+      </button>
       <button type="button" class="clube__logout" (click)="logout()">Sair do Clube</button>
     </div>
     <h1 class="clube__title">Clube da Luta</h1>
@@ -92,7 +96,9 @@
         </section>
       </article>
 
-      <aside class="playlist" aria-label="Encontros">
+      <div class="drawer-backdrop" [class.drawer-backdrop--open]="drawerOpen" (click)="closeDrawer()"></div>
+      <aside id="clube-drawer" class="playlist" [class.playlist--open]="drawerOpen" aria-label="Encontros">
+        <button type="button" class="playlist__close" aria-label="Fechar lista" (click)="closeDrawer()">✕</button>
         <h2 class="playlist__title">Encontros <span>{{ watchedCount() }}/{{ videos.length }} assistidos</span></h2>
         <ol class="playlist__list">
           @for (item of videos; track item.id; let i = $index) {
