@@ -67,4 +67,12 @@ export const CLUBE_LUTA_VIDEOS: readonly ClubeLutaVideo[] = [
       linkedin: 'https://www.linkedin.com/in/devcelio/',
     },
   },
+  {
+    id: 'como-devs-estao-trabalhando-com-ia',
+    title: '[CASE] Como devs estão trabalhando com IA',
+    description: 'David compartilha, na prática, como devs estão usando IA no dia a dia de trabalho.',
+    date: '2026-12-15',
+    url: 'https://youtu.be/uRlZ1S_1EKo',
+    tags: ['ia', 'produtividade'],
+  },
 ];
