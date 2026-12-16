@@ -6,6 +6,7 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { CLUBE_LUTA_VIDEOS } from './app/features/clube-luta/clube-luta.data';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -13,16 +14,13 @@ const app = express();
 const angularApp = new AngularNodeAppEngine();
 
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Lista dos vídeos do roadmap do Clube da Luta, em JSON - mesmo dado já embutido no bundle da
+ * página (o gate de acesso é só client-side), consumido pelo bot para avisar quando um vídeo novo
+ * é publicado.
  */
+app.get('/api/clube/videos', (req, res) => {
+  res.json(CLUBE_LUTA_VIDEOS);
+});
 
 /**
  * Serve static files from /browser
