@@ -75,4 +75,12 @@ export const CLUBE_LUTA_VIDEOS: readonly ClubeLutaVideo[] = [
     url: 'https://youtu.be/uRlZ1S_1EKo',
     tags: ['ia', 'produtividade'],
   },
+  {
+    id: 'trajetoria-dev-meli',
+    title: '[CASE] Trajetória de um dev do Meli',
+    description: 'Matheus conta sua trajetória como dev no Meli (Mercado Livre), dos desafios do dia a dia aos aprendizados de carreira.',
+    date: '2026-12-17',
+    url: 'https://youtu.be/uMX8gB0M0VI',
+    tags: ['carreira', 'trajetória'],
+  },
 ];
